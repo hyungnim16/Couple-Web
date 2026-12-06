@@ -1,0 +1,17 @@
+# Secrets: never put these on GitHub
+config.php
+
+# Your private photos and local database
+uploads/*
+!uploads/.htaccess
+data/
+*.sqlite
+
+# Temporary / diagnostic
+db_test.php
+README_UPLOAD.txt
+
+# Editor / system junk
+.DS_Store
+Thumbs.db
+.vscode/

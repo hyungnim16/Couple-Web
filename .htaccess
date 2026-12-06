@@ -1,0 +1,29 @@
+# ---- Angelo and Kiarah : InfinityFree / Apache ----
+Options -Indexes
+DirectoryIndex index.php login.html
+
+# Never serve private files
+<FilesMatch "\.(sql|env|md|ini|log|sqlite|sh|bat)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^config\.php$">
+  Require all denied
+</FilesMatch>
+
+# API shortcut (the site also works without this via api.php?p=)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^api/ api.php [QSA,L]
+</IfModule>
+
+# Cache the chibi / decoration assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+</IfModule>
+# Always re-check pages, styles and scripts so updates show up right away
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
